@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+# Course handouts and other students' sample reports are not part of this project.
+/CECS456_project_list.pdf
+/Final Report.pdf
+/Semester project report.pdf

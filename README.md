@@ -43,8 +43,9 @@ analysis is in [`report/report.pdf`](report/report.pdf). Other figures: `results
 
 ## Setup
 
-Python 3.11. Training was run on one NVIDIA GPU; the code falls back to CPU, which is slow for
-ResNet-18.
+Python 3.11 or newer (the install and tests were checked on 3.11 and 3.14; the pinned NumPy and
+scikit-learn versions do not support 3.10). Training was run on one NVIDIA GPU. Without a GPU the
+code runs on CPU, which is slow for ResNet-18.
 
 ```
 python -m venv .venv
@@ -85,9 +86,10 @@ python -m cifake.train --model resnet18    # 8 epochs
 
 Each run saves the weights with the best validation accuracy to `checkpoints/<model>.pt` and the
 per-epoch curves to `results/<model>_history.json`. Settings (`--epochs`, `--lr`, `--weight-decay`,
-`--seed`) default to the values used for the reported results. With the same seed, hardware and
-library versions, retraining the CNN reproduces its validation curve exactly. A different GPU or
-PyTorch build can shift the numbers slightly.
+`--seed`) default to the values used for the reported results. Reproducibility was checked from a
+fresh clone: running the data, train and evaluate steps again with the pinned versions on the same
+GPU reproduced `results/metrics.json` exactly. A different GPU or PyTorch build can shift the
+numbers slightly.
 
 ## Evaluate
 
